@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>O(log n) and Quicksort Example</title>
+</head>
+
+<body>
+  <p>O(log n) and Quicksort example</p>
+
+  <script>
+    // add smArr and bigArr arrays below
+    const smArr = [37, 30, 29];
+    const bigArr = [43, 59, 29, 18, 99, 57, 86, 25, 70, 100];
+
+    const sort = arr => {
+      if (arr.length < 2) return arr;
+
+      const pivot = arr[0];
+      const left = [];
+      const right = [];
+
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] < pivot) left.push(arr[i]);
+        else right.push(arr[i]);
+      }
+
+      return [
+        ...sort(left),
+        pivot,
+        ...sort(right)
+      ];
+    };
+
+    console.log(sort(smArr));   // 0 ms
+    console.log(sort(bigArr));  // 1 ms
+  </script>
+</body>
+</html>
